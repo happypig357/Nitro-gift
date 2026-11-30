@@ -1,0 +1,158 @@
+/* Discord's exact color variables */
+:root {
+    --blurple: #5865F2;
+    --blurple-hover: #4752C4;
+    --bg-dark: #2b2d31;
+    --bg-card: #313338;
+    --text-normal: #F2F3F5;
+    --text-muted: #949BA4;
+    --green: #23A55A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'gg sans', 'Whitney', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-normal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.background {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 50%, #1e1f22 0%, #2b2d31 100%);
+}
+
+.gift-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.nitro-logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+}
+
+.gift-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.gift-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.gift-card {
+    background-color: #2b2d31;
+    border: 1px solid #1e1f22;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.gift-card-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gift-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    background-color: #1e1f22;
+}
+
+.gift-details {
+    text-align: left;
+}
+
+.gift-details h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.gift-duration {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.claim-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--blurple);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.claim-button:hover {
+    background-color: var(--blurple-hover);
+}
+
+.claim-button:disabled {
+    background-color: var(--blurple);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+.spinner.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.expiry-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 12px;
+}
+
+.footer {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid #1e1f22;
+    padding-top: 16px;
+}
