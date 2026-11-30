@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Nitro Gift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/discord-logo.png">
+</head>
+<body>
+    <div class="background">
+        <div class="gift-container">
+            <div class="gift-header">
+                <img src="assets/nitro.png" alt="Nitro" class="nitro-logo">
+                <h1>You've been gifted a month of Discord Nitro!</h1>
+                <p>From <strong>Discord</strong></p>
+            </div>
+            
+            <div class="gift-card">
+                <div class="gift-card-inner">
+                    <img src="assets/nitro.png" alt="Nitro Gift" class="gift-image">
+                    <div class="gift-details">
+                        <h2>Discord Nitro</h2>
+                        <p class="gift-duration">1 Month</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="claim-section">
+                <button id="claimBtn" class="claim-button">
+                    <span class="button-text">Claim Gift</span>
+                    <div class="spinner hidden" id="spinner"></div>
+                </button>
+                <p class="expiry-text">Expires in <span id="timer">23:59:59</span></p>
+            </div>
+            
+            <div class="footer">
+                <p>This gift is sponsored by Discord. No credit card required.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
